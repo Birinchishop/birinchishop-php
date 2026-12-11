@@ -52,7 +52,7 @@ final class Webhook
 
     /**
      * Verify the signature and return the decoded event `{id, type, api_version, created_at, data, test?}`.
-     * Events may arrive twice or out of order: deduplicate by $event['id'].
+     * Delivery is guaranteed with retries: store $event['id'] under a unique key to process each event once.
      *
      * @return array<string, mixed>
      *

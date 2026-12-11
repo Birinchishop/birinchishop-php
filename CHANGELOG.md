@@ -6,7 +6,7 @@ While the version is `0.x`, minor releases may contain small breaking changes; t
 
 ## [0.1.0] - 2026-11-19
 
-First public (beta) release, API version `2026-10-23`.
+First public release, API version `2026-10-23`.
 
 ### Added
 

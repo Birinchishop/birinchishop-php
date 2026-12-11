@@ -25,7 +25,7 @@ try {
     exit;
 }
 
-// Events may arrive twice or out of order: deduplicate by $event['id'] in your database.
+// Delivery is guaranteed with retries: store $event['id'] under a unique key to process each event once.
 // Answer within 10 s; do slow work in a queue.
 $data = $event['data'];
 error_log(sprintf(

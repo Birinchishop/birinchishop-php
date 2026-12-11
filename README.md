@@ -190,7 +190,7 @@ try {
     http_response_code(401);
     exit;
 }
-// Events may arrive twice or out of order: deduplicate by $event['id']. Answer within 10 s.
+// Delivery is guaranteed with retries: store $event['id'] under a unique key to process each event once. Answer within 10 s.
 if (!empty($event['test'])) { /* test event from a bsk_test_ key */ }
 error_log($event['type'] . ' ' . $event['data']['order_id'] . ' ' . $event['data']['conversion_status']);
 http_response_code(200);
