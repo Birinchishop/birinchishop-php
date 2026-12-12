@@ -87,7 +87,7 @@ final class ClientTest extends TestCase
         $c = new Birinchishop(Fixtures::KEY, baseUrl: 'https://example.test/api/v1///', transport: $t, userAgent: 'my-crm/2.0');
         $c->getReference();
         $this->assertSame('https://example.test/api/v1/reference', $t->calls[0]['url']);
-        $this->assertSame('birinchishop-php/0.1.0 my-crm/2.0', $t->calls[0]['headers']['User-Agent']);
+        $this->assertSame('birinchishop-php/1.0.0 my-crm/2.0', $t->calls[0]['headers']['User-Agent']);
     }
 
     public function testUnknownResponseFieldsArePreserved(): void
@@ -596,7 +596,7 @@ final class ClientTest extends TestCase
 
     public function testVersionConstant(): void
     {
-        $this->assertSame('0.1.0', Birinchishop::VERSION);
-        $this->assertTrue(str_contains((string) file_get_contents(__DIR__ . '/../CHANGELOG.md'), '## [0.1.0]'));
+        $this->assertSame('1.0.0', Birinchishop::VERSION);
+        $this->assertTrue(str_contains((string) file_get_contents(__DIR__ . '/../CHANGELOG.md'), '## [1.0.0]'));
     }
 }

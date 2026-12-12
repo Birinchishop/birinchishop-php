@@ -2,7 +2,16 @@
 
 All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
-While the version is `0.x`, minor releases may contain small breaking changes; they will always be listed here.
+
+## [1.0.0] - 2026-12-12
+
+First stable release. The public interface is now covered by Semantic Versioning: no breaking changes without a
+new major version. Code written for 0.1.x keeps working unchanged.
+
+### Changed
+
+- Webhook documentation: delivery is guaranteed with retries; store the event `id` under a unique key to process
+  each event once.
 
 ## [0.1.0] - 2026-11-19
 
@@ -25,4 +34,5 @@ First public release, API version `2026-10-23`.
   and `TrackingUrl::fill()`.
 - Pluggable `HttpTransport` interface; default `CurlTransport` (ext-curl). No other runtime dependencies.
 
+[1.0.0]: https://github.com/Birinchishop/birinchishop-php/releases/tag/v1.0.0
 [0.1.0]: https://github.com/Birinchishop/birinchishop-php/releases/tag/v0.1.0

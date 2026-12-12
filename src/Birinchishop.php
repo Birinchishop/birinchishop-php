@@ -26,7 +26,7 @@ use Birinchishop\Http\TransportException;
  */
 final class Birinchishop
 {
-    public const VERSION = '0.1.0';
+    public const VERSION = '1.0.0';
     public const API_VERSION = '2026-10-23';
     public const DEFAULT_BASE_URL = 'https://birinchishop.uz/api/v1';
 
