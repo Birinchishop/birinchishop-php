@@ -84,7 +84,7 @@ $bs->getOrderSaleChance(123456);   // 0-100 %, informational (scope insights:rea
 > **`createOrder` with a live key creates a REAL order.** A call center phones the customer and a courier delivers the product.
 > Use it only for a real customer who asked to order, with their correct phone number.
 > **Never send test, sample or fake orders — the account gets blocked.** Use a [test key](#test-mode-sandbox) to try your integration.
-> It needs the `orders:write` scope and an account with at least 3 delivered orders (or admin approval).
+> It needs the `orders:write` scope, open to every partner account (up to 50 orders a day on a new account, 500 after 3 delivered orders).
 
 ```php
 $res = $bs->createOrder([
@@ -139,7 +139,7 @@ try {
 } catch (NetworkException $e) {            // no response: network_error | timeout
     // ...
 } catch (BirinchishopException $e) {       // everything else
-    if ($e->errorCode === 'orders_write_not_allowed') { /* needs 3 delivered orders or admin approval */ }
+    if ($e->errorCode === 'insufficient_scope') { /* the key has no orders:write scope */ }
     error_log("{$e->status} {$e->errorCode} {$e->getMessage()} {$e->requestId}"); // send request_id to support
 }
 ```
